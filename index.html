@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at top, #40152f, #140d22 55%, #080711);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  color: #ff7bbd;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 0 10px #ff4f9a);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+}
+
+.card {
+  width: min(100%, 440px);
+  padding: 34px 25px;
+  border: 1px solid #ff8acb50;
+  border-radius: 26px;
+  background: #ffffff0b;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 55px #ff328b20;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h1 {
+  color: #ffb5db;
+  font-size: clamp(27px, 7vw, 36px);
+  margin: 16px 0;
+  text-shadow: 0 0 22px #ff4f9a80;
+}
+
+.subtitle {
+  color: #e8c9e2;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.big-heart {
+  display: inline-block;
+  font-size: 65px;
+  animation: heartbeat 1.3s infinite;
+  filter: drop-shadow(0 0 18px #ff367d);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.16); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+button {
+  border: none;
+  padding: 13px 22px;
+  margin: 7px 4px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px #ff62ae80;
+}
+
+.primary {
+  background: linear-gradient(100deg, #ff6eaa, #d98cff);
+  color: #240b22;
+}
+
+.secondary {
+  background: #ffffff12;
+  border: 1px solid #ffffff40;
+  color: white;
+}
+
+#message {
+  display: none;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ff8acb50;
+  line-height: 1.9;
+  color: #ffe2f1;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.signature {
+  text-align: right;
+  color: #ff9bce;
+  margin-top: 14px;
+}
+
+.footer {
+  color: #bba7c7;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+#sparkle {
+  font-size: 25px;
+  min-height: 30px;
+}
+</style>
+</head>
+
+<body>
+<div class="stars" id="stars"></div>
+
+<main class="card">
+  <div id="sparkle">✨</div>
+
+  <div class="big-heart">❤️</div>
+
+  <h1>Hey, My Favorite Person</h1>
+
+  <p class="subtitle">
+    I made something special for you.<br>
+    A tiny website with a little piece of my heart.
+  </p>
+
+  <button class="primary" onclick="openLetter()">
+    💌 Open Your Letter
+  </button>
+
+  <button class="secondary" onclick="surprise()">
+    ✨ One More Surprise
+  </button>
+
+  <div id="message"></div>
+
+  <div class="footer">
+    Made with ♡, a little code, and lots of care.
+  </div>
+</main>
+
+<script>
+const letter = `Some people make ordinary days feel special.
+
+Your smile, your little moments, and the conversations we share
+mean more to me than I always know how to say.
+
+I may not have the perfect words every time,
+but I hope this little surprise makes you smile.
+
+You deserve happiness, kindness, and all the beautiful
+things life has waiting for you.
+
+And today, I just wanted to remind you
+that you are someone truly special to me. ♡`;
+
+let opened = false;
+
+function openLetter() {
+  const box = document.getElementById("message");
+  box.style.display = "block";
+
+  if (opened) return;
+  opened = true;
+
+  let i = 0;
+  box.textContent = "";
+
+  const timer = setInterval(() => {
+    box.textContent += letter[i];
+    i++;
+
+    if (i >= letter.length) {
+      clearInterval(timer);
+      box.innerHTML +=
+        '<div class="signature">With love, always ♡</div>';
+    }
+  }, 32);
+}
+
+function surprise() {
+  const emojis = ["💗", "💖", "💕", "✨", "🌸", "💘"];
+  const stars = document.getElementById("stars");
+
+  for (let i = 0; i < 24; i++) {
+    const item = document.createElement("span");
+    item.className = "heart";
+    item.textContent = emojis[
+      Math.floor(Math.random() * emojis.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "%";
+    item.style.fontSize = (15 + Math.random() * 24) + "px";
+    item.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    stars.appendChild(item);
+    setTimeout(() => item.remove(), 7500);
+  }
+
+  document.getElementById("sparkle").textContent = "💖✨💖";
+}
+
+function createHeart() {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = Math.random() > .5 ? "♡" : "♥";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+  document.getElementById("stars").appendChild(heart);
+  setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 450);
+</script>
+</body>
+</html>
